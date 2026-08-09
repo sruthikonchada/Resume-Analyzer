@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI | Career Intelligence</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- COPY YOUR PREVIOUS CSS HERE (No changes needed to base CSS) --- */
+        /* I will only add/modify the specific classes needed for the new layout below */
+        
+        :root {
+            --bg-dark: #09090b;
+            --text-white: #ffffff;
+            --text-muted: #a1a1aa;
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --glass-surface: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-main: 'Outfit', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-dark); color: var(--text-white); font-family: var(--font-main); min-height: 100vh; overflow-x: hidden; display: flex; flex-direction: column; }
+        
+        /* Navigation & Base Layout (Same as before) */
+        .glass-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; backdrop-filter: blur(10px); border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: 700; } .logo i { color: #a855f7; margin-right: 8px; }
+        .btn-login { background: transparent; border: 1px solid var(--glass-border); color: white; padding: 8px 24px; border-radius: 50px; cursor: pointer; transition: 0.3s; }
+        .main-container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 40px 10%; align-items: start; flex-grow: 1; }
+        .content-side { padding-top: 50px; position: sticky; top: 100px; }
+        
+        /* Typography */
+        h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; font-weight: 700; }
+        .gradient-text { background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .description { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin-bottom: 40px; max-width: 90%; }
+        
+        /* Glass Panel */
+        .glass-panel { background: rgba(20, 20, 25, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); position: relative; overflow: hidden; }
+        .glass-panel::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--primary-gradient); }
+        
+        /* Upload Zone */
+        .upload-zone { border: 2px dashed rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 30px 20px; text-align: center; transition: 0.3s; background: rgba(255,255,255,0.01); margin-bottom: 20px; }
+        .upload-zone:hover { border-color: #8b5cf6; background: rgba(139, 92, 246, 0.05); }
+        .icon-circle { width: 50px; height: 50px; background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.2rem; color: #c4b5fd; }
+        .btn-glow { display: inline-block; background: var(--primary-gradient); color: white; padding: 10px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; box-shadow: 0 0 20px rgba(139, 92, 246, 0.4); transition: 0.3s; margin-top: 10px; }
+
+        /* --- NEW STYLES FOR DUAL ANALYSIS --- */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .analysis-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 15px; font-weight: 600; }
+        
+        /* Score Circles (Small) */
+        .score-circle-sm { width: 60px; height: 60px; position: relative; margin-bottom: 10px; }
+        .score-circle-sm svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .score-circle-sm .bg { fill: none; stroke: var(--glass-border); stroke-width: 4; }
+        .score-circle-sm .fill { fill: none; stroke: #a855f7; stroke-width: 4; stroke-linecap: round; transition: stroke-dasharray 1s ease; }
+        .score-text-sm { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.9rem; font-weight: 700; color: white; }
+
+        /* Role Chips */
+        .role-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+        .role-tag { background: rgba(99, 102, 241, 0.15); color: #c7d2fe; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; border: 1px solid rgba(99, 102, 241, 0.2); }
+
+        /* Verdict Badge */
+        .verdict-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 5px; }
+        .verdict-high { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); }
+        .verdict-low { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        /* List Items */
+        .list-container { width: 100%; text-align: left; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; }
+        .list-item { display: flex; gap: 8px; font-size: 0.8rem; color: #d4d4d8; margin-bottom: 6px; align-items: start; }
+        .list-item i { margin-top: 3px; font-size: 0.7rem; }
+        .list-item.good i { color: #4ade80; }
+        .list-item.bad i { color: #ef4444; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo"><i class="fa-solid fa-cube"></i> Nexus<span style="color:#a855f7;">AI</span></div>
+        <button class="btn-login">Sign In</button>
+    </nav>
+
+    <main class="main-container">
+        
+        <div class="content-side">
+            <h1>Your Resume, <span class="gradient-text">Decoded.</span></h1>
+            <p class="description">
+                We analyze your resume structure to suggest the best roles for you. Then, paste a job description to see exactly how well you match.
+            </p>
+            <div style="margin-top:20px;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; color:#a1a1aa;">
+                    <i class="fa-regular fa-circle-check" style="color:#4ade80;"></i> Role Recommendations
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; color:#a1a1aa;">
+                    <i class="fa-regular fa-circle-check" style="color:#4ade80;"></i> ATS Compatibility Score
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; color:#a1a1aa;">
+                    <i class="fa-regular fa-circle-check" style="color:#4ade80;"></i> Missing Keyword Detection
+                </div>
+            </div>
+        </div>
+
+        <div class="interface-side">
+            <div class="glass-panel">
+                
+                <div class="upload-zone">
+                    <textarea id="jd-input" placeholder="Paste Job Description (Optional for Role Check, Required for Match)" 
+                        style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; padding: 10px; font-family: 'Outfit'; font-size: 0.9rem; margin-bottom: 15px; resize: vertical; min-height: 60px;"></textarea>
+                    
+                    <div style="display:flex; justify-content:center; align-items:center; gap:15px;">
+                        <span style="font-size:0.9rem; color:#a1a1aa;">Upload Resume (PDF):</span>
+                        <label for="file-upload" class="btn-glow" style="margin:0; padding: 8px 20px; font-size:0.9rem;">
+                            Select File
+                        </label>
+                    </div>
+                    <input type="file" id="file-upload" hidden>
+                    <div id="file-name" style="margin-top:10px; font-size:0.8rem; color:#4ade80;"></div>
+                </div>
+
+                <div id="status-box" style="text-align:center; display:none; margin-bottom:20px;">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="color:#a855f7;"></i>
+                    <span style="font-size:0.9rem; margin-left:10px; color:#a1a1aa;">Analyzing...</span>
+                </div>
+
+                <div id="results-area" style="display:none;">
+                    
+                    <div class="analysis-grid">
+                        
+                        <div class="analysis-card">
+                            <div class="card-title">Resume Quality</div>
+                            
+                            <div class="score-circle-sm">
+                                <svg viewBox="0 0 36 36">
+                                    <path class="bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                    <path class="fill" id="quality-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                </svg>
+                                <div class="score-text-sm" id="quality-score">0</div>
+                            </div>
+                            
+                            <div style="font-size:0.75rem; color:#a1a1aa; margin-top:5px;">Suggested Roles</div>
+                            <div class="role-tags" id="role-container">
+                                </div>
+
+                            <div class="list-container" id="improvements-list">
+                                </div>
+                        </div>
+
+                        <div class="analysis-card">
+                            <div class="card-title">Job Match</div>
+                            
+                            <div class="score-circle-sm">
+                                <svg viewBox="0 0 36 36">
+                                    <path class="bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                    <path class="fill" id="match-circle" stroke="#a1a1aa" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                </svg>
+                                <div class="score-text-sm" id="match-score">--</div>
+                            </div>
+
+                            <div id="verdict-badge" class="verdict-badge" style="background:rgba(255,255,255,0.1); color:#999;">Waiting for JD</div>
+
+                            <div class="list-container" id="missing-keywords-list">
+                                <div style="font-size:0.75rem; color:#666; text-align:center;">Paste a JD to see missing keywords.</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+    const fileInput = document.getElementById('file-upload');
+    const jdInput = document.getElementById('jd-input');
+    const fileNameDisplay = document.getElementById('file-name');
+    const statusBox = document.getElementById('status-box');
+    const resultsArea = document.getElementById('results-area');
+
+    // Analysis Elements
+    const qualityCircle = document.getElementById('quality-circle');
+    const qualityScoreText = document.getElementById('quality-score');
+    const matchCircle = document.getElementById('match-circle');
+    const matchScoreText = document.getElementById('match-score');
+    const roleContainer = document.getElementById('role-container');
+    const verdictBadge = document.getElementById('verdict-badge');
+    const missingKeywordsList = document.getElementById('missing-keywords-list');
+    const improvementsList = document.getElementById('improvements-list');
+
+    fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        fileNameDisplay.innerText = `Selected: ${file.name}`;
+        
+        // Show Loading
+        statusBox.style.display = 'block';
+        resultsArea.style.display = 'none';
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('job_description', jdInput.value); 
+
+        try {
+            const response = await fetch('/analyze', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+            
+            // Hide Loading, Show Results
+            statusBox.style.display = 'none';
+            resultsArea.style.display = 'block';
+
+            if (data.error) {
+                alert("Error: " + data.error);
+                return;
+            }
+
+            // --- 1. Populate General Resume Quality ---
+            qualityScoreText.innerText = data.resume_quality_score;
+            setTimeout(() => {
+                qualityCircle.style.strokeDasharray = `${data.resume_quality_score}, 100`;
+                qualityCircle.style.stroke = data.resume_quality_score > 70 ? "#4ade80" : "#facc15";
+            }, 100);
+
+            // Populate Roles
+            roleContainer.innerHTML = '';
+            data.recommended_roles.forEach(role => {
+                roleContainer.innerHTML += `<span class="role-tag">${role}</span>`;
+            });
+
+            // Populate Improvements
+            improvementsList.innerHTML = '<div style="font-size:0.75rem; color:#a1a1aa; margin-bottom:5px;">Improvements:</div>';
+            data.general_improvements.forEach(imp => {
+                improvementsList.innerHTML += `
+                    <div class="list-item bad">
+                        <i class="fa-solid fa-wrench"></i>
+                        <span>${imp}</span>
+                    </div>`;
+            });
+
+            // --- 2. Populate Job Match (If JD was provided) ---
+            if (data.jd_match && data.jd_match.match_score > 0) {
+                matchScoreText.innerText = data.jd_match.match_score;
+                verdictBadge.innerText = data.jd_match.verdict;
+                
+                // Style the Verdict Badge
+                if(data.jd_match.match_score > 70) {
+                    verdictBadge.className = "verdict-badge verdict-high";
+                    matchCircle.style.stroke = "#4ade80";
+                } else {
+                    verdictBadge.className = "verdict-badge verdict-low";
+                    matchCircle.style.stroke = "#ef4444";
+                }
+                
+                setTimeout(() => {
+                    matchCircle.style.strokeDasharray = `${data.jd_match.match_score}, 100`;
+                }, 100);
+
+                // Missing Keywords
+                missingKeywordsList.innerHTML = '<div style="font-size:0.75rem; color:#a1a1aa; margin-bottom:5px;">Missing Keywords:</div>';
+                if(data.jd_match.missing_keywords.length > 0) {
+                    data.jd_match.missing_keywords.forEach(kw => {
+                        missingKeywordsList.innerHTML += `
+                        <div class="list-item bad">
+                            <i class="fa-solid fa-xmark"></i>
+                            <span>${kw}</span>
+                        </div>`;
+                    });
+                } else {
+                    missingKeywordsList.innerHTML += `<div class="list-item good"><i class="fa-solid fa-check"></i><span>All keywords matched!</span></div>`;
+                }
+
+            } else {
+                // No JD Provided State
+                matchScoreText.innerText = "--";
+                matchCircle.style.stroke = "#3f3f46";
+                matchCircle.style.strokeDasharray = "0, 100";
+                verdictBadge.innerText = "No JD Provided";
+                verdictBadge.className = "verdict-badge";
+                verdictBadge.style.background = "rgba(255,255,255,0.1)";
+                verdictBadge.style.color = "#999";
+                missingKeywordsList.innerHTML = '<div style="font-size:0.75rem; color:#666; text-align:center; padding:10px;">Upload a JD to see match details.</div>';
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("An error occurred during analysis.");
+            statusBox.style.display = 'none';
+        }
+    });
+    </script>
+</body>
+</html>
